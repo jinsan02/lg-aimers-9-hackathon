@@ -14,7 +14,6 @@ score = max(0, 100000 × (1 − brier / (r(1−r))))     r = 비공개 실제 �
 ```
 
 ---
-
 ## 결과
 
 > **최종 순위: 212위 / 1,090팀 (상위 19.5%)** · 최종 점수 **1,111.37136**
@@ -38,6 +37,8 @@ score = max(0, 100000 × (1 − brier / (r(1−r))))     r = 비공개 실제 �
 
 ## 가장 큰 레버 — `asof_*`는 시즌 리셋 없는 통산 누적이다 (+72.6)
 
+<p align="center"><img src="docs/img/asof_diff.svg" alt="asof 통산 누적에서 직전 시즌 말 앵커를 빼면 당해 시즌 성적만 남는다, 효과 +72.64" width="100%"></p>
+
 순위표에서 역산해 찾았습니다. 상위권 점수를 로컬 좌표로 환산하면 약 1,000인데,
 자체 신호 감사에서 **「투수 정체성만 알 때」의 상한이 990.8**이었습니다. 즉
 상위권은 각 투수의 **당해 시즌** 실력을 알고 있다는 뜻인데, 평가 시즌(2025)
@@ -45,6 +46,9 @@ score = max(0, 100000 × (1 − brier / (r(1−r))))     r = 비공개 실제 �
 
 열쇠는 제공된 `asof_*` 19개 컬럼이 **시즌마다 리셋되지 않는 통산 누적**이라는
 점이었습니다 (투수-시즌 1,468건 전수 검사: 리셋 비율 0.000).
+
+<details>
+<summary><b>차분 식 · 행 독립 · 효과 · 누수 검증</b></summary>
 
 ```
 S  = asof_pitcher_n × asof_pitcher_success_rate          # 통산 성공 횟수
@@ -60,21 +64,27 @@ XGBoost 계열도 754 → 830으로 함께 상승했습니다. 구현은 `src/se
 
 누수 검증 6항목(앵커가 미래를 참조하지 않는지, 시즌 첫 투구 행의 값이
 사전확률 하나뿐인지 등) 전부 통과했습니다.
+</details>
 
 ---
 
 ## 아키텍처
 
+<p align="center"><img src="docs/img/architecture.svg" alt="base 팔 0.45와 cell 팔 0.55를 가중 평균한 뒤 캘리브레이션·오프셋 순서로 보정하는 추론 레시피" width="100%"></p>
+
 서로 다른 출력 기하를 가진 두 계열을 **고정 가중 0.45 / 0.55**로 결합합니다.
+
+`cell` 팔은 실패 모드(middle / ball / reverse)를 보조 감독 신호로 쓰는
+12-셀 분류입니다. 성공 비트의 의미는 정확히 보존됩니다.
+
+<details>
+<summary><b>두 팔 설정과 추론 순서 — 원문</b></summary>
 
 ```
 base 팔 (0.45)   CatBoost 이진 Logloss, depth 8, 121 피처, 8시드
 cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
                  P(성공) = 성공 셀 [9,10,11] 확률의 합
 ```
-
-`cell` 팔은 실패 모드(middle / ball / reverse)를 보조 감독 신호로 쓰는
-12-셀 분류입니다. 성공 비트의 의미는 정확히 보존됩니다.
 
 추론 순서 (이 순서가 레시피의 일부):
 
@@ -85,6 +95,7 @@ cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
 4. 투수×타자 매치업 오프셋    (그 행의 두 ID만 읽음)
 5. p = clip(p + 0.002515795361)
 ```
+</details>
 
 ---
 
@@ -114,6 +125,8 @@ cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
 
 점수보다 **판정 규칙**에 더 공을 들인 저장소입니다.
 
+<p align="center"><img src="docs/img/axes.svg" alt="채택한 asof 차분 +72.64와 대표 기각 축의 로컬 점수 변화" width="100%"></p>
+
 - **채택 규칙을 코드 한 파일로 고정** (`tools/judge.py`)
   `Δ ≥ +3 AND t ≥ 2.4 AND n ≥ 6 페어드 AND 같은 머신 AND 같은 표면`
   그 전에는 두 판정 도구가 n=6에서 각각 1.96과 2.571을 쓰며 같은 증거를 다르게
@@ -133,6 +146,9 @@ cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
 음성 결과를 지우지 않는 이유는 같은 축이 이름만 바꿔 돌아오는 것을 막고,
 `tools/precheck.py`가 실행 전에 자동 대조하기 위해서입니다.
 
+<details>
+<summary><b>대표 기각 축 — 표</b></summary>
+
 대표적인 기각:
 
 | 축 | 결과 |
@@ -142,10 +158,12 @@ cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
 | 시즌 재가중 | 최악 시즌을 올려도 −84.14, 내려도 −80.04 — **방향이 아니라 재가중 자체가 비용** |
 | 셀 팔 leaf 수렴 정렬 | 셀 단독 **+2.579**인데 코어 **−0.381** — 두 팔이 가까워져 앙상블 다양성을 소모 |
 | 셀 팔 반복 상한 해제 | 코어 −1.056 — 상한은 결함이 아니라 **암묵적 정규화**였음 |
+</details>
 
 ---
 
-## 실행 환경
+<details>
+<summary><b>실행 환경</b></summary>
 
 | 항목 | 값 |
 |---|---|
@@ -156,10 +174,10 @@ cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
 | 실험 규모 | 학습 856회 (원장 `LEDGER.tsv`), 회귀 테스트 27개 |
 
 제출용 pkl은 **평가 서버와 환경이 일치하는 5070에서만** 구웠습니다.
+</details>
 
----
-
-## 디렉토리 구조
+<details>
+<summary><b>디렉토리 구조</b></summary>
 
 ```
 .
@@ -185,10 +203,10 @@ cell 팔 (0.55)   CatBoost 12-클래스 MultiClass, depth 5, 123 피처, 6시드
 ├── AGENTS.md             규칙·머신·핸드오프 단일 진입점
 └── LEDGER.tsv            실험 원장 856행
 ```
+</details>
 
----
-
-## 실행
+<details>
+<summary><b>실행 — 대회 데이터 준비 · 학습 · 패키징 · 테스트</b></summary>
 
 대회 데이터는 재배포할 수 없으므로 `data/`를 직접 채워야 합니다.
 
@@ -217,6 +235,7 @@ python tools/audit_subset_independence.py --package <unzipped>
 # 회귀 테스트
 python tests/run_all.py      # 27/27
 ```
+</details>
 
 ---
 

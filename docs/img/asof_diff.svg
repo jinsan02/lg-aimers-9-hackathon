@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 1024 342" width="1024" height="342" role="img" aria-label="한 행의 asof 컬럼은 통산 누적값 n과 S다. train으로 만든 직전 시즌 말 앵커(n0, S0)를 빼면 당해 시즌 성적 (S−S0)/(n−n0)만 남는다. 효과 +72.64(t=12.2, 3시드 페어드)">
+<title>가장 큰 레버 — 통산 누적을 차분하면 당해 시즌 성적이 나온다 (+72.6)</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; fill: #1f2328; }
+  .ink { fill: #1f2328; } .sub { fill: #59636e; } .muted { fill: #818b98; } .lbl { fill: #59636e; }
+  .grid { stroke: #eaeef2; stroke-width: 1; } .base { stroke: #afb8c1; stroke-width: 1; }
+  .s1 { fill: #2a78d6; } .s2 { fill: #eb6834; } .s3 { fill: #1baf7a; } .s4 { fill: #eda100; }
+  .s5 { fill: #e87ba4; } .s6 { fill: #008300; } .s7 { fill: #4a3aa7; } .s8 { fill: #e34948; }
+  .dim { fill: #d0d7de; } .dim2 { fill: #8c959f; }
+  .box  { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+  .em   { fill: #e3eefb; stroke: #2a78d6; stroke-width: 1.6; }
+  .mute { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
+  .k-auto { fill: #e0f5ec; stroke: #1baf7a; stroke-width: 1.4; }
+  .k-man  { fill: #fdf3d8; stroke: #eda100; stroke-width: 1.4; }
+  .k-todo { fill: none; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .grp { fill: none; stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 3 3; }
+  .ln { stroke: #6e7781; stroke-width: 1.4; fill: none; } .ah { fill: #6e7781; }
+  .ln-em { stroke: #2a78d6; stroke-width: 2; fill: none; } .ah-em { fill: #2a78d6; }
+  .dash { stroke-dasharray: 5 4; }
+  @media (prefers-color-scheme: dark) {
+    text, .ink { fill: #e6edf3; } .sub, .lbl { fill: #9198a1; } .muted { fill: #8b949e; }
+    .grid { stroke: #262c36; } .base { stroke: #59636e; }
+    .s1 { fill: #3987e5; } .s2 { fill: #d95926; } .s3 { fill: #199e70; } .s4 { fill: #c98500; }
+    .s5 { fill: #d55181; } .s6 { fill: #008300; } .s7 { fill: #9085e9; } .s8 { fill: #e66767; }
+    .dim { fill: #3d444d; } .dim2 { fill: #6e7681; }
+    .box  { fill: #161b22; stroke: #3d444d; }
+    .em   { fill: #0f2340; stroke: #3987e5; }
+    .mute { fill: #0d1117; stroke: #3d444d; }
+    .k-auto { fill: #0c2a1f; stroke: #199e70; } .k-man { fill: #2e2408; stroke: #c98500; } .k-todo { stroke: #6e7681; }
+    .grp { stroke: #3d444d; }
+    .ln { stroke: #8b949e; } .ah { fill: #8b949e; } .ln-em { stroke: #3987e5; } .ah-em { fill: #3987e5; }
+  }
+</style>
+<text x="0" y="24" font-size="18" font-weight="600" class="ink">가장 큰 레버 — 통산 누적을 차분하면 당해 시즌 성적이 나온다 (+72.6)</text><text x="0" y="48" font-size="14" class="sub">asof_* 19개 컬럼은 시즌마다 리셋되지 않는다(투수-시즌 1,468건 리셋 비율 0.000) · 평가 시즌 2025의 성적은 주어지지 않는다</text>
+<g transform="translate(0,64)">
+<rect class="dim" x="120" y="70" width="579" height="40" rx="4"/>
+<rect class="s1" x="701" y="70" width="199" height="40" rx="4"/>
+<text x="132" y="96" font-size="13" class="ink">이전 시즌들 — 자동 볼판정(ABS) 이전 구체제 포함</text>
+<text x="712" y="96" font-size="13" class="ink" font-weight="600">2025 당해 시즌</text>
+<text x="0" y="96" font-size="13" class="ink" font-weight="600">한 투수의 통산</text>
+<polyline class="ln" points="120,64 120,56 900,56 900,64"/>
+<text x="510" y="48" font-size="13" text-anchor="middle" class="lbl">asof_pitcher_n · asof_pitcher_success_rate — 그 행 자신의 컬럼 → (n, S = n × rate)</text>
+<polyline class="ln" points="120,116 120,124 700,124 700,116"/>
+<text x="410" y="144" font-size="13" text-anchor="middle" class="lbl">앵커 (n₀, S₀) — 직전 시즌 말 상태, train만으로 만든다</text>
+<polyline class="ln" points="700,116 700,124 900,124 900,116"/>
+<text x="800" y="144" font-size="13" text-anchor="middle" class="lbl">(S − S₀) / (n − n₀)</text>
+<line class="base" x1="700" y1="56" x2="700" y2="124" style="stroke-width:2"/>
+<rect class="em" x="0" y="186" width="480" height="66" rx="8"/>
+<text x="240" y="204.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">효과 +72.64</text>
+<text x="240" y="223.5" font-size="13" text-anchor="middle" class="sub">t = 12.2 · 3시드 페어드 · A100 별도 풀에서 +72.63 재현</text>
+<text x="240" y="242.5" font-size="13" text-anchor="middle" class="sub">XGBoost 계열도 754 → 830</text>
+<rect class="mute" x="520" y="186" width="480" height="66" rx="8"/>
+<text x="760" y="204.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">행 독립을 지키는 이유</text>
+<text x="760" y="223.5" font-size="13" text-anchor="middle" class="sub">앵커는 train만, 나머지는 그 행 자신의 컬럼</text>
+<text x="760" y="242.5" font-size="13" text-anchor="middle" class="sub">누수 검증 6항목 전부 통과</text>
+</g>
+</svg>

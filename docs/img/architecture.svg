@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 1024 472" width="1024" height="472" role="img" aria-label="피처(asof 통산 누적 차분 포함)로 CatBoost 이진 base 팔(0.45)과 12-클래스 cell 팔(0.55)을 학습해 가중 평균하고, 전역 캘리브레이션·최근 한가운데 구간 오프셋·투수×타자 매치업 오프셋·상수 이동을 순서대로 적용한다. 행 독립 감사 5종 드리프트는 0이다">
+<title>아키텍처 — 출력 기하가 다른 두 팔을 고정 가중으로 결합</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; fill: #1f2328; }
+  .ink { fill: #1f2328; } .sub { fill: #59636e; } .muted { fill: #818b98; } .lbl { fill: #59636e; }
+  .grid { stroke: #eaeef2; stroke-width: 1; } .base { stroke: #afb8c1; stroke-width: 1; }
+  .s1 { fill: #2a78d6; } .s2 { fill: #eb6834; } .s3 { fill: #1baf7a; } .s4 { fill: #eda100; }
+  .s5 { fill: #e87ba4; } .s6 { fill: #008300; } .s7 { fill: #4a3aa7; } .s8 { fill: #e34948; }
+  .dim { fill: #d0d7de; } .dim2 { fill: #8c959f; }
+  .box  { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+  .em   { fill: #e3eefb; stroke: #2a78d6; stroke-width: 1.6; }
+  .mute { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
+  .k-auto { fill: #e0f5ec; stroke: #1baf7a; stroke-width: 1.4; }
+  .k-man  { fill: #fdf3d8; stroke: #eda100; stroke-width: 1.4; }
+  .k-todo { fill: none; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .grp { fill: none; stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 3 3; }
+  .ln { stroke: #6e7781; stroke-width: 1.4; fill: none; } .ah { fill: #6e7781; }
+  .ln-em { stroke: #2a78d6; stroke-width: 2; fill: none; } .ah-em { fill: #2a78d6; }
+  .dash { stroke-dasharray: 5 4; }
+  @media (prefers-color-scheme: dark) {
+    text, .ink { fill: #e6edf3; } .sub, .lbl { fill: #9198a1; } .muted { fill: #8b949e; }
+    .grid { stroke: #262c36; } .base { stroke: #59636e; }
+    .s1 { fill: #3987e5; } .s2 { fill: #d95926; } .s3 { fill: #199e70; } .s4 { fill: #c98500; }
+    .s5 { fill: #d55181; } .s6 { fill: #008300; } .s7 { fill: #9085e9; } .s8 { fill: #e66767; }
+    .dim { fill: #3d444d; } .dim2 { fill: #6e7681; }
+    .box  { fill: #161b22; stroke: #3d444d; }
+    .em   { fill: #0f2340; stroke: #3987e5; }
+    .mute { fill: #0d1117; stroke: #3d444d; }
+    .k-auto { fill: #0c2a1f; stroke: #199e70; } .k-man { fill: #2e2408; stroke: #c98500; } .k-todo { stroke: #6e7681; }
+    .grp { stroke: #3d444d; }
+    .ln { stroke: #8b949e; } .ah { fill: #8b949e; } .ln-em { stroke: #3987e5; } .ah-em { fill: #3987e5; }
+  }
+</style>
+<text x="0" y="24" font-size="18" font-weight="600" class="ink">아키텍처 — 출력 기하가 다른 두 팔을 고정 가중으로 결합</text><text x="0" y="48" font-size="14" class="sub">CatBoost 이진 팔과 12-셀 팔 → 가중 평균 → 보정·오프셋 순서까지가 레시피 · 모든 단계가 그 행 자신의 컬럼만 읽는다</text>
+<g transform="translate(0,64)">
+<rect class="em" x="0" y="56" width="200" height="100" rx="8"/>
+<text x="100" y="82" font-size="14" text-anchor="middle" font-weight="600" class="ink">피처 121 · 123개</text>
+<text x="100" y="101" font-size="13" text-anchor="middle" class="sub">asof 통산 누적 차분</text>
+<text x="100" y="120" font-size="13" text-anchor="middle" class="sub">시즌 확장 타깃 인코딩</text>
+<text x="100" y="139" font-size="13" text-anchor="middle" class="sub">(train만으로 앵커)</text>
+<rect class="box" x="260" y="14" width="270" height="76" rx="8"/>
+<text x="395" y="37.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">base 팔 · 가중 0.45</text>
+<text x="395" y="56.5" font-size="13" text-anchor="middle" class="sub">CatBoost 이진 Logloss</text>
+<text x="395" y="75.5" font-size="13" text-anchor="middle" class="sub">depth 8 · 121 피처 · 8시드</text>
+<rect class="box" x="260" y="112" width="270" height="96" rx="8"/>
+<text x="395" y="136" font-size="14" text-anchor="middle" font-weight="600" class="ink">cell 팔 · 가중 0.55</text>
+<text x="395" y="155" font-size="13" text-anchor="middle" class="sub">CatBoost 12-클래스 MultiClass</text>
+<text x="395" y="174" font-size="13" text-anchor="middle" class="sub">depth 5 · 123 피처 · 6시드</text>
+<text x="395" y="193" font-size="13" text-anchor="middle" class="sub">P(성공) = 셀 9·10·11 합</text>
+<polyline class="ln" points="200,90 230,90 230,52 251,52"/>
+<polygon class="ah" points="260,52 251,47 251,57"/>
+<polyline class="ln" points="230,90 230,160 251,160"/>
+<polygon class="ah" points="260,160 251,155 251,165"/>
+<rect class="box" x="600" y="70" width="190" height="70" rx="8"/>
+<text x="695" y="100" font-size="14" text-anchor="middle" font-weight="600" class="ink">1. 가중 평균</text>
+<text x="695" y="119" font-size="13" text-anchor="middle" class="sub">0.45·base + 0.55·cell</text>
+<polyline class="ln" points="530,52 565,52 565,96 591,96"/>
+<polygon class="ah" points="600,96 591,91 591,101"/>
+<polyline class="ln" points="530,160 565,160 565,116 591,116"/>
+<polygon class="ah" points="600,116 591,111 591,121"/>
+<text x="810" y="92" font-size="12" class="lbl">실패 모드(middle · ball ·</text>
+<text x="810" y="110" font-size="12" class="lbl">reverse)는 cell 팔의</text>
+<text x="810" y="128" font-size="12" class="lbl">보조 감독 신호로만 쓴다</text>
+<rect class="box" x="0" y="244" width="220" height="76" rx="8"/>
+<text x="110" y="267.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">2. 전역 캘리브레이션</text>
+<text x="110" y="286.5" font-size="13" text-anchor="middle" class="sub">sigmoid(1.0416·logit)</text>
+<text x="110" y="305.5" font-size="13" text-anchor="middle" class="sub">clip(p − 0.0052)</text>
+<rect class="box" x="260" y="244" width="220" height="76" rx="8"/>
+<text x="370" y="267.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">3. 한가운데 구간 오프셋</text>
+<text x="370" y="286.5" font-size="13" text-anchor="middle" class="sub">최근 구간</text>
+<text x="370" y="305.5" font-size="13" text-anchor="middle" class="sub">그 행의 컬럼만</text>
+<rect class="box" x="520" y="244" width="220" height="76" rx="8"/>
+<text x="630" y="267.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">4. 매치업 오프셋</text>
+<text x="630" y="286.5" font-size="13" text-anchor="middle" class="sub">투수 × 타자</text>
+<text x="630" y="305.5" font-size="13" text-anchor="middle" class="sub">그 행의 두 ID만</text>
+<rect class="box" x="780" y="244" width="220" height="76" rx="8"/>
+<text x="890" y="267.5" font-size="14" text-anchor="middle" font-weight="600" class="ink">5. 상수 이동</text>
+<text x="890" y="286.5" font-size="13" text-anchor="middle" class="sub">clip(p +</text>
+<text x="890" y="305.5" font-size="13" text-anchor="middle" class="sub">0.002515795361)</text>
+<polyline class="ln" points="695,140 695,222 110,222 110,235"/>
+<polygon class="ah" points="110,244 115,235 105,235"/>
+<text x="703" y="190" font-size="12.5" class="lbl">p</text>
+<polyline class="ln" points="220,282 251,282"/>
+<polygon class="ah" points="260,282 251,277 251,287"/>
+<polyline class="ln" points="480,282 511,282"/>
+<polygon class="ah" points="520,282 511,277 511,287"/>
+<polyline class="ln" points="740,282 771,282"/>
+<polygon class="ah" points="780,282 771,277 771,287"/>
+<rect class="mute" x="0" y="344" width="1000" height="48" rx="8"/>
+<text x="500" y="363" font-size="14" text-anchor="middle" font-weight="600" class="ink">행 독립 감사 — 절반 · 특정 선수만 · 흩어진 부분집합 · 진짜 1행 · 역순</text>
+<text x="500" y="382" font-size="13" text-anchor="middle" class="sub">최종 제출본은 다섯 검사 모두 드리프트 0.000e+00</text>
+</g>
+</svg>

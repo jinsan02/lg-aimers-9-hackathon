@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 1024 392" width="1024" height="392" role="img" aria-label="판정 규칙이 가른 축 — 채택한 레버와 대표 기각: asof 통산 누적 차분 +72.64, 실패 모드 감독 삭제 −18.581, 2022 이전 F리그 행 제거 −61.008, 시즌 재가중 · 최악 시즌 올림 −84.14, 셀 팔 반복 상한 해제 −1.056, 셀 팔 leaf 수렴 정렬 −0.381">
+<title>판정 규칙이 가른 축 — 채택한 레버와 대표 기각</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; fill: #1f2328; }
+  .ink { fill: #1f2328; } .sub { fill: #59636e; } .muted { fill: #818b98; } .lbl { fill: #59636e; }
+  .grid { stroke: #eaeef2; stroke-width: 1; } .base { stroke: #afb8c1; stroke-width: 1; }
+  .s1 { fill: #2a78d6; } .s2 { fill: #eb6834; } .s3 { fill: #1baf7a; } .s4 { fill: #eda100; }
+  .s5 { fill: #e87ba4; } .s6 { fill: #008300; } .s7 { fill: #4a3aa7; } .s8 { fill: #e34948; }
+  .dim { fill: #d0d7de; } .dim2 { fill: #8c959f; }
+  .box  { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+  .em   { fill: #e3eefb; stroke: #2a78d6; stroke-width: 1.6; }
+  .mute { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
+  .k-auto { fill: #e0f5ec; stroke: #1baf7a; stroke-width: 1.4; }
+  .k-man  { fill: #fdf3d8; stroke: #eda100; stroke-width: 1.4; }
+  .k-todo { fill: none; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .grp { fill: none; stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 3 3; }
+  .ln { stroke: #6e7781; stroke-width: 1.4; fill: none; } .ah { fill: #6e7781; }
+  .ln-em { stroke: #2a78d6; stroke-width: 2; fill: none; } .ah-em { fill: #2a78d6; }
+  .dash { stroke-dasharray: 5 4; }
+  @media (prefers-color-scheme: dark) {
+    text, .ink { fill: #e6edf3; } .sub, .lbl { fill: #9198a1; } .muted { fill: #8b949e; }
+    .grid { stroke: #262c36; } .base { stroke: #59636e; }
+    .s1 { fill: #3987e5; } .s2 { fill: #d95926; } .s3 { fill: #199e70; } .s4 { fill: #c98500; }
+    .s5 { fill: #d55181; } .s6 { fill: #008300; } .s7 { fill: #9085e9; } .s8 { fill: #e66767; }
+    .dim { fill: #3d444d; } .dim2 { fill: #6e7681; }
+    .box  { fill: #161b22; stroke: #3d444d; }
+    .em   { fill: #0f2340; stroke: #3987e5; }
+    .mute { fill: #0d1117; stroke: #3d444d; }
+    .k-auto { fill: #0c2a1f; stroke: #199e70; } .k-man { fill: #2e2408; stroke: #c98500; } .k-todo { stroke: #6e7681; }
+    .grp { stroke: #3d444d; }
+    .ln { stroke: #8b949e; } .ah { fill: #8b949e; } .ln-em { stroke: #3987e5; } .ah-em { fill: #3987e5; }
+  }
+</style>
+<text x="0" y="24" font-size="18" font-weight="600" class="ink">판정 규칙이 가른 축 — 채택한 레버와 대표 기각</text><text x="0" y="48" font-size="14" class="sub">로컬 점수 Δ · 채택 규칙 Δ ≥ +3 AND t ≥ 2.4 AND n ≥ 6 페어드 · 같은 머신 · 같은 표면 (tools/judge.py)</text>
+<g transform="translate(0,64)">
+<text x="300" y="18" class="sub" font-size="13" font-weight="600">← 손해</text><text x="990" y="18" class="sub" font-size="13" text-anchor="end" font-weight="600">이득 →</text><line class="grid" x1="338.3333333333333" y1="30" x2="338.3333333333333" y2="258"/><text x="338.3333333333333" y="276" class="muted" font-size="12" text-anchor="middle">−80</text><line class="grid" x1="491.6666666666667" y1="30" x2="491.6666666666667" y2="258"/><text x="491.6666666666667" y="276" class="muted" font-size="12" text-anchor="middle">−40</text><line class="grid" x1="645" y1="30" x2="645" y2="258"/><text x="645" y="276" class="muted" font-size="12" text-anchor="middle">0</text><line class="grid" x1="798.3333333333333" y1="30" x2="798.3333333333333" y2="258"/><text x="798.3333333333333" y="276" class="muted" font-size="12" text-anchor="middle">+40</text><line class="grid" x1="951.6666666666666" y1="30" x2="951.6666666666666" y2="258"/><text x="951.6666666666666" y="276" class="muted" font-size="12" text-anchor="middle">+80</text><text x="0" y="47" class="ink" font-size="14">asof 통산 누적 차분</text><text x="0" y="63" class="muted" font-size="12">채택 · 3시드 페어드</text><path class="s1" d="M645,40 H919.4533333333333 Q923.4533333333333,40 923.4533333333333,44 V54 Q923.4533333333333,58 919.4533333333333,58 H645 Z"/><text x="931.4533333333333" y="54" class="ink" font-size="13" font-weight="600">+72.64</text><line class="base" x1="0" y1="68" x2="1000" y2="68"/><text x="0" y="85" class="ink" font-size="14">실패 모드 감독 삭제</text><text x="0" y="101" class="muted" font-size="12">상호정보 7.4배를 쓰는데도 없애면 손해</text><path class="s8" d="M645,78 H577.7728333333333 Q573.7728333333333,78 573.7728333333333,82 V92 Q573.7728333333333,96 577.7728333333333,96 H645 Z"/><text x="565.7728333333333" y="92" class="ink" font-size="13" text-anchor="end" font-weight="600">−18.581</text><text x="0" y="123" class="ink" font-size="14">2022 이전 F리그 행 제거</text><text x="0" y="139" class="muted" font-size="12">R리그도 −51.23 (공유 테이블이 함께 잘림)</text><path class="s8" d="M645,116 H415.13599999999997 Q411.13599999999997,116 411.13599999999997,120 V130 Q411.13599999999997,134 415.13599999999997,134 H645 Z"/><text x="403.13599999999997" y="130" class="ink" font-size="13" text-anchor="end" font-weight="600">−61.008</text><text x="0" y="161" class="ink" font-size="14">시즌 재가중 · 최악 시즌 올림</text><text x="0" y="177" class="muted" font-size="12">내려도 −80.04 — 재가중 자체가 비용</text><path class="s8" d="M645,154 H326.4633333333333 Q322.4633333333333,154 322.4633333333333,158 V168 Q322.4633333333333,172 326.4633333333333,172 H645 Z"/><text x="314.4633333333333" y="168" class="ink" font-size="13" text-anchor="end" font-weight="600">−84.14</text><text x="0" y="199" class="ink" font-size="14">셀 팔 반복 상한 해제</text><text x="0" y="215" class="muted" font-size="12">코어 기준 · 상한은 암묵적 정규화였다</text><path class="s8" d="M645,192 H642.976 Q640.952,192 640.952,194.024 V207.976 Q640.952,210 642.976,210 H645 Z"/><text x="632.952" y="206" class="ink" font-size="13" text-anchor="end" font-weight="600">−1.056</text><text x="0" y="237" class="ink" font-size="14">셀 팔 leaf 수렴 정렬</text><text x="0" y="253" class="muted" font-size="12">셀 단독 +2.579인데 코어 −0.381</text><path class="s8" d="M645,230 H644.26975 Q643.5395000000001,230 643.5395000000001,230.73024999999996 V247.26975000000004 Q643.5395000000001,248 644.26975,248 H645 Z"/><text x="635.5395000000001" y="244" class="ink" font-size="13" text-anchor="end" font-weight="600">−0.381</text><line class="base" x1="645" y1="26" x2="645" y2="258" style="stroke-width:1.5"/><text x="0" y="306" class="muted" font-size="13">docs/SETTLED.md에 202개 축을 append-only로 닫았다 (CLOSED 96 / FAIL 16 / BANNED 14 / DROP 12 / PARK 4 …).</text>
+</g>
+</svg>
