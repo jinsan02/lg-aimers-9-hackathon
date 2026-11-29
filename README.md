@@ -20,7 +20,7 @@
 
 ## 3. 기술 스택
 
-![Python](https://img.shields.io/badge/Python-34465A?style=flat-square) ![CatBoost](https://img.shields.io/badge/CatBoost-34465A?style=flat-square)
+<img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Python-Dark.svg" height="28" alt=""> **Python** <img src="https://raw.githubusercontent.com/catboost/catboost/master/logo/catboost.png" height="28" alt=""> **CatBoost**
 
 ## 4. WBS
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ## 7. 주요 프로시저
 
-![시스템 구성](https://raw.githubusercontent.com/jinsan02/lg-aimers-9-hackathon/3382409ee33f9d94d055149ebfcdc96785a3f735/docs/img/architecture.svg)
+![시스템 구성](docs/img/architecture-readme.png)
 
 [Wiki · 기능 하나의 데이터 흐름](https://github.com/jinsan02/lg-aimers-9-hackathon/wiki/Portfolio-Guide#데이터-흐름)
 
@@ -55,7 +55,7 @@ flowchart LR
 
 최종 212위/1,090팀. 대회가 테스트셋 전체를 공개 평가에 사용해 Public과 Private 점수가 같았습니다.
 
-![통산 누적에서 당해 시즌 성적을 복원한 방식입니다.](https://raw.githubusercontent.com/jinsan02/lg-aimers-9-hackathon/3382409ee33f9d94d055149ebfcdc96785a3f735/docs/img/asof_diff.svg)
+![통산 누적에서 당해 시즌 성적을 복원한 방식입니다.](docs/img/asof_diff-readme.png)
 
 통산 누적에서 당해 시즌 성적을 복원한 방식입니다.
 
